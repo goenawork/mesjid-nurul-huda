@@ -138,24 +138,13 @@ body {
   display: flex; flex-direction: column;
 }
 .transaction-list { flex: 1; min-height: 0; overflow: hidden; }
-.top-card {
-  background: #fff; border-radius: 1.3em; padding: 1.1em 1.7em;
-  box-shadow: 0 4px 18px rgba(0,50,30,.035);
-  min-height: 0; display: flex; flex-direction: column;
-}
-.top-card h3 { font-size: 1.4em; font-weight: 700; margin-bottom: .6em; }
-.top-list { list-style: none; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .75em; }
-.top-list li { flex-shrink: 0; }
-.top-list li > div:first-child { display: flex; justify-content: space-between; gap: 1em; font-size: 1.2em; }
-.top-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.top-list li b { color: var(--out); white-space: nowrap; }
-.top-list .bar { height: .55em; border-radius: 1em; background: #fbe9e0; margin-top: .3em; overflow: hidden; }
-.top-list .bar i { display: block; height: 100%; background: var(--out); border-radius: 1em; }
 .card-heading { margin-bottom: .6em; }
-.card-heading h3 { font-size: 1.4em; font-weight: 700; }
+.card-heading h3 { font-size: 1.4em; font-weight: 700; display: flex; align-items: center; gap: .5em; }
+.card-heading h3::before { content: ""; width: .65em; height: .65em; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.list-keluar .card-heading h3::before { background: var(--out); }
 .transaction-row {
-  display: grid; grid-template-columns: 3.9em 1fr auto; align-items: center; gap: .6em;
-  padding: .55em 0; border-bottom: 1px solid var(--line); font-size: 1.1em;
+  display: grid; grid-template-columns: 4.2em 1fr auto; align-items: center; gap: .6em;
+  padding: .55em 0; border-bottom: 1px solid var(--line); font-size: 1.2em;
 }
 .transaction-row:last-child { border-bottom: none; }
 .transaction-date { color: var(--muted); }
@@ -229,7 +218,7 @@ body {
   .content-area { grid-template-columns: 1fr; padding: 1em; }
   .kiri { grid-template-rows: auto; }
   .balance-card h2 { font-size: min(3.2em, 9vw); }
-  .transaction-name, .top-list li span { white-space: normal; }
+  .transaction-name { white-space: normal; }
   .pengumuman { margin: 0 1em .8em; flex-wrap: wrap; }
   #peng-teks { font-size: 1.15em; display: block; -webkit-line-clamp: unset; }
 }
@@ -242,7 +231,7 @@ body {
   .dua { grid-template-columns: 1fr; }
   .balance-card { padding: 1em 1.2em; }
   .balance-card h2 { font-size: min(3em, 8.5vw); }
-  .transaction-card, .top-card { padding: 1em 1.1em; }
+  .transaction-card { padding: 1em 1.1em; }
   .header-clock { width: 100%; text-align: left; }
   .footer { font-size: .8em; }
 }
