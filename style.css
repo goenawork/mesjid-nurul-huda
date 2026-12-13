@@ -50,7 +50,7 @@ body {
 }
 .header-brand { display: flex; align-items: center; gap: .9em; z-index: 1; }
 .header-brand h1 { font-size: 1.9em; font-weight: 800; letter-spacing: -.03em; }
-.mosque-icon { font-size: 2.4em; line-height: 1; }
+.mosque-icon { height: 3.6em; width: auto; display: block; }
 .header-clock {
   text-align: right; z-index: 1;
   background: rgba(0,55,38,.25);
@@ -114,8 +114,8 @@ body {
   box-shadow: 0 5px 15px rgba(0,90,60,.08);
 }
 .balance-decoration {
-  position: absolute; width: 11em; height: 11em; right: 5%; top: 1em; opacity: .08;
-  border: 1.5em solid #fff; border-radius: 5.5em 5.5em .6em .6em; transform: rotate(45deg);
+  position: absolute; right: 3%; bottom: 0; height: 100%; aspect-ratio: 1;
+  background: url(masjid-siluet.svg) no-repeat right bottom / contain; opacity: .12;
 }
 .card-label { font-size: 1.5em; font-weight: 600; z-index: 1; }
 .balance-card h2 {
