@@ -1,59 +1,203 @@
-:root{--bg:#fff;--card:#f3f8f4;--line:#d9e7de;--ink:#15221b;--mut:#55665c;--g:#1f7a4d;--gl:#dff0e5;--out:#c2410c}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:'Lexend',system-ui,sans-serif;font-size:min(1.05vw,1.9vh);display:flex;flex-direction:column;gap:1em;padding:1.4em 2em .8em;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:flex-end}
-.nama{color:var(--g);font-size:2em;font-weight:700}
-.waktu{text-align:right}
-.jam{font-size:2.8em;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
-.tgl{color:var(--mut);font-size:1.1em;margin-top:.2em}
-#sholat{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.7em}
-#sholat li{background:var(--card);border:1px solid var(--line);border-radius:.9em;padding:.5em .6em;text-align:center;color:var(--mut)}
-#sholat li span{display:block;font-size:.95em}
-#sholat li b{font-size:1.6em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
-#sholat li.tmb{background:#fafcfa;font-size:.9em}
-#sholat li.next{background:var(--gl);border-color:var(--g);color:var(--g)}
-#sholat li.next b{color:var(--g);font-weight:700}
-main{flex:1;min-height:0;display:grid;grid-template-columns:1.65fr 1fr;gap:1.2em}
-.kiri{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:1.2em;min-height:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:1.2em;padding:1.1em 1.5em;min-height:0}
-.card>span{display:block;color:var(--mut);font-size:1.2em}
-.saldo{background:var(--g);border-color:var(--g);color:#fff}
-.saldo>span{color:#e3f4e9;font-size:1.5em}
-.saldo strong{display:block;font-size:6.4em;font-weight:700;line-height:1.1;margin:.05em 0}
-.saldo p{font-size:1.25em;color:#e3f4e9}
-.dua{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
-.dua b{display:block;font-size:2.7em;font-weight:700;margin-top:.1em}
-.m{color:var(--g)}.k{color:var(--out)}
-h2{font-size:1.25em;font-weight:500;color:var(--mut);margin-bottom:.7em}
-.top ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.7em}
-.top li div{display:flex;justify-content:space-between;gap:1em;font-size:1.3em}
-.top li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top li b{font-weight:700;white-space:nowrap}
-.top .bar{height:.6em;border-radius:1em;background:var(--line);margin-top:.25em;overflow:hidden}
-.top .bar i{display:block;height:100%;background:var(--out);border-radius:1em}
-.kosong{color:var(--mut);font-size:1.2em}
-.trx{overflow:hidden}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.25em}
-td{padding:.62em 0;border-bottom:1px solid var(--line)}
-tr:last-child td{border:0}
-td:first-child{width:4.6em;color:var(--mut)}
-td.ket{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:.7em}
-td:last-child{width:8.6em;text-align:right;white-space:nowrap;font-weight:700}
-#upd{color:var(--mut);font-size:.8em;text-align:right}
-@media(max-width:900px){
-  html,body{height:auto}
-  body{overflow:auto;font-size:15px;padding:1em}
-  header{flex-direction:column;align-items:flex-start;gap:.6em}.waktu{text-align:left}
-  #sholat{grid-template-columns:repeat(4,1fr)}
-  main{grid-template-columns:1fr}.kiri{grid-template-rows:none}
-  .saldo strong{font-size:3.4em}.dua b{font-size:1.6em}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest: #005b40; --emerald: #00845c; --green: #087d58; --mint: #e5f4eb;
+  --text: #182b25; --muted: #71817a; --out: #c2410c; --line: #edf1ee;
 }
-body.input{display:block;overflow:auto;height:auto;padding:1.5em;font-size:17px}
-.input form{max-width:420px;margin:auto;display:flex;flex-direction:column;gap:1em}
-.input h1{font-size:1.5em;color:var(--g);font-weight:700}
-.input label{display:flex;flex-direction:column;gap:.3em;color:var(--mut)}
-.input input,.input select{font:inherit;padding:.7em;border-radius:.6em;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.input button{font:inherit;font-weight:500;padding:.8em;border:0;border-radius:.6em;background:var(--g);color:#fff;cursor:pointer}
-.input button:disabled{opacity:.6}
-#msg{min-height:1.5em}
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #edf2ef;
+  color: var(--text);
+  padding: 12px;
+  font-size: min(1.05vw, 1.9vh); /* semua ukuran memakai em, ikut skala layar */
+}
+
+/* DASHBOARD */
+.dashboard {
+  height: 100%;
+  max-width: 1800px;
+  margin: auto;
+  background: #f8faf9;
+  border-radius: 1.4em;
+  overflow: hidden;
+  box-shadow: 0 8px 35px rgba(0, 50, 30, .09);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.top-header {
+  height: 5.6em;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  background:
+    radial-gradient(ellipse at 65% 15%, rgba(25,153,106,.4), transparent 35%),
+    linear-gradient(115deg, #004b36, #006b4b 60%, #004b36);
+}
+.top-header::after {
+  content: ""; position: absolute; width: 12em; height: 12em; right: 25%; top: -8em;
+  border-radius: 50%; background: rgba(255,255,255,.045);
+  box-shadow: 0 0 0 1.2em rgba(255,255,255,.025), 0 0 0 2.5em rgba(255,255,255,.015);
+}
+.header-brand { display: flex; align-items: center; gap: .9em; z-index: 1; }
+.header-brand h1 { font-size: 1.9em; font-weight: 800; letter-spacing: -.03em; }
+.mosque-icon { font-size: 2.4em; line-height: 1; }
+.header-clock {
+  text-align: right; z-index: 1;
+  background: rgba(0,55,38,.25);
+  padding: .4em 1.3em;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 2em;
+}
+.clock-time { font-size: 2.2em; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.clock-date { font-size: 1em; color: rgba(255,255,255,.85); margin-top: .1em; }
+
+/* JADWAL SHOLAT */
+.prayer-section {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  gap: .4em;
+  padding: .7em 3.5% 1.1em;
+  background: linear-gradient(180deg, #004b36, #006b4b);
+  flex-shrink: 0;
+}
+.prayer-item {
+  min-height: 3.8em;
+  display: flex; align-items: center; justify-content: center; gap: .6em;
+  color: #fff;
+  border-radius: 1em;
+  background: rgba(255,255,255,.12);
+}
+.prayer-icon { font-size: 1.7em; color: #d6f2e2; }
+.prayer-item div { display: flex; flex-direction: column; gap: .1em; }
+.prayer-name { font-size: .95em; opacity: .85; }
+.prayer-item strong { font-size: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prayer-item.active {
+  background: #fff; color: #006447; min-height: 4.4em;
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+.prayer-item.active .prayer-icon { color: #d9bd4b; }
+.prayer-item.active .prayer-name { opacity: 1; font-weight: 700; }
+
+/* AREA ISI */
+.content-area {
+  flex: 1; min-height: 0;
+  padding: .9em 2.5% 1em;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .9em;
+  background: #f8faf9;
+  border-radius: 2em 2em 0 0;
+  margin-top: -1px;
+}
+
+/* SALDO */
+.balance-card {
+  position: relative; overflow: hidden;
+  padding: 1.6em 2.2em;
+  display: flex; flex-direction: column; justify-content: center;
+  color: #fff;
+  border-radius: 1.3em;
+  background: linear-gradient(115deg, #007b56, #008b60 65%, #006d4d);
+  box-shadow: 0 5px 15px rgba(0,90,60,.08);
+}
+.balance-decoration {
+  position: absolute; width: 11em; height: 11em; right: 5%; top: 1em; opacity: .08;
+  border: 1.5em solid #fff; border-radius: 5.5em 5.5em .6em .6em; transform: rotate(45deg);
+}
+.card-label { font-size: 1.5em; font-weight: 600; z-index: 1; }
+.balance-card h2 {
+  font-size: 5em; line-height: 1.15; font-weight: 800; letter-spacing: -.03em;
+  margin: .1em 0; z-index: 1; white-space: nowrap;
+}
+.balance-growth { display: flex; align-items: center; gap: .6em; font-size: 1.25em; z-index: 1; color: rgba(255,255,255,.92); }
+.growth-icon {
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: rgba(255,255,255,.18); display: grid; place-items: center;
+}
+
+/* TRANSAKSI */
+.transaction-card {
+  background: #fff; border-radius: 1.3em; padding: 1.4em 1.7em;
+  box-shadow: 0 4px 18px rgba(0,50,30,.035);
+  min-height: 0; overflow: hidden;
+}
+.card-heading { margin-bottom: .6em; }
+.card-heading h3 { font-size: 1.4em; font-weight: 700; }
+.transaction-row {
+  display: grid; grid-template-columns: 4.4em 1fr auto; align-items: center; gap: .7em;
+  padding: .6em 0; border-bottom: 1px solid var(--line); font-size: 1.2em;
+}
+.transaction-row:last-child { border-bottom: none; }
+.transaction-date { color: var(--muted); }
+.transaction-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transaction-row strong { color: #00845b; white-space: nowrap; }
+.transaction-row strong.k, .k { color: var(--out); }
+.kosong { color: var(--muted); padding: .6em 0; }
+
+/* RINGKASAN */
+.summary-card {
+  padding: 1em 1.6em;
+  display: flex; align-items: center; gap: 1.1em;
+  border-radius: 1.2em; background: #fff;
+  box-shadow: 0 4px 18px rgba(0,50,30,.035);
+}
+.summary-icon {
+  width: 3.2em; height: 3.2em; flex-shrink: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  font-size: 1.7em; font-weight: 700;
+  background: #e3f5e7; color: #00865c;
+}
+.expense-icon { background: #fdece4; color: var(--out); }
+.summary-info { display: flex; flex-direction: column; gap: .15em; }
+.summary-info span { color: var(--muted); font-size: 1.05em; }
+.summary-info strong { font-size: 2em; font-weight: 800; color: #064d36; }
+.summary-info strong.k { color: var(--out); }
+
+/* FOOTER */
+.footer {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .7em;
+  padding: .3em 1em .9em; font-size: .85em; color: #83938b; flex-shrink: 0;
+}
+.footer-dot { color: #00845b; }
+
+/* TABLET & HP (untuk dibuka dari WhatsApp) */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { font-size: 15px; padding: 0; }
+  .dashboard { height: auto; border-radius: 0; }
+  .top-header { height: auto; padding: 1em; gap: .6em; flex-wrap: wrap; }
+  .header-brand h1 { font-size: 1.4em; }
+  .clock-time { font-size: 1.5em; }
+  .prayer-section { overflow-x: auto; grid-template-columns: repeat(7, minmax(7.5em, 1fr)); }
+  .content-area { grid-template-columns: 1fr 1fr; grid-template-rows: auto; padding: 1em; }
+  .balance-card, .transaction-card { grid-column: 1 / -1; }
+  .balance-card h2 { font-size: 3em; }
+}
+@media (max-width: 520px) {
+  .content-area { grid-template-columns: 1fr; }
+  .balance-card h2 { font-size: 2.7em; }
+  .summary-info strong { font-size: 1.5em; }
+}
+
+/* HALAMAN INPUT */
+body.input { display: block; overflow: auto; height: auto; padding: 1.5em; font-size: 17px; }
+.input form { max-width: 420px; margin: auto; display: flex; flex-direction: column; gap: 1em; }
+.input h1 { font-size: 1.5em; color: var(--green); font-weight: 700; }
+.input label { display: flex; flex-direction: column; gap: .3em; color: var(--muted); }
+.input input, .input select { font: inherit; padding: .7em; border-radius: .6em; border: 1px solid #d9e7de; background: #fff; color: var(--text); }
+.input button { font: inherit; font-weight: 600; padding: .8em; border: 0; border-radius: .6em; background: var(--green); color: #fff; cursor: pointer; }
+.input button:disabled { opacity: .6; }
+#msg { min-height: 1.5em; }
