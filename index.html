@@ -1,29 +1,68 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kas Mesjid</title>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<header>
-  <p id="nama" class="nama"></p>
-  <div class="waktu"><div id="jam" class="jam">--:--:--</div><div id="tgl" class="tgl"></div></div>
-</header>
-<ul id="sholat"></ul>
-<main>
-  <div class="kiri">
-    <section class="card saldo">
-      <span>Saldo kas</span><strong id="saldo">Rp 0</strong><p id="ket-saldo"></p>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kas Mesjid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dashboard">
+
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="mosque-icon">☪</div>
+        <h1 id="nama"></h1>
+      </div>
+      <div class="header-clock">
+        <div class="clock-time" id="jam">--:--:--</div>
+        <div class="clock-date" id="tgl"></div>
+      </div>
+    </header>
+
+    <ul class="prayer-section" id="sholat"></ul>
+
+    <section class="content-area">
+
+      <div class="balance-card">
+        <div class="balance-decoration"></div>
+        <span class="card-label">Saldo Kas</span>
+        <h2 id="saldo">Rp 0</h2>
+        <div class="balance-growth">
+          <span class="growth-icon" id="panah">↗</span>
+          <span id="ket-saldo"></span>
+        </div>
+      </div>
+
+      <div class="transaction-card">
+        <div class="card-heading"><h3>Transaksi Terbaru</h3></div>
+        <div class="transaction-list" id="trx"></div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon income-icon"><span>≋</span></div>
+        <div class="summary-info"><span>Pemasukan Bulan Ini</span><strong id="masuk">-</strong></div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon expense-icon"><span>−</span></div>
+        <div class="summary-info"><span>Pengeluaran Bulan Ini</span><strong id="keluar" class="k">-</strong></div>
+      </div>
+
     </section>
-    <div class="dua">
-      <section class="card"><span>Pemasukan bulan ini</span><b id="masuk" class="m">-</b></section>
-      <section class="card"><span>Pengeluaran bulan ini</span><b id="keluar" class="k">-</b></section>
-    </div>
-    <section class="card top"><h2>Pengeluaran terbesar bulan ini</h2><ul id="top"></ul></section>
-  </div>
-  <section class="card trx"><h2>Transaksi terbaru</h2><table><tbody id="trx"></tbody></table></section>
-</main>
-<footer id="upd"></footer>
-<script src="config.js"></script>
-<script src="script.js"></script>
-</body></html>
+
+    <footer class="footer">
+      <span id="nama2"></span>
+      <span class="footer-dot">•</span>
+      <span>Bersama Menjaga Keberkahan Masjid</span>
+      <span class="footer-dot">•</span>
+      <span id="upd"></span>
+    </footer>
+
+  </main>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
