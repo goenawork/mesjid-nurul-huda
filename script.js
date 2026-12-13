@@ -80,6 +80,16 @@ function setPengumuman(list) {
 let lastData = null;
 const fit = el => { while (el.scrollHeight > el.clientHeight + 1 && el.children.length > 1) el.lastElementChild.remove(); };
 
+function rows(arr, kosong) {
+  const b = arr.map((x, i) => ({...x, i}))
+    .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 15);
+  return b.length ? b.map(x => {
+    const tgl = new Date(x.tanggal + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'short'});
+    const msk = x.jenis === 'Masuk';
+    return `<div class="transaction-row"><span class="transaction-date">${tgl}</span><span class="transaction-name">${esc(x.ket)}</span><strong class="${msk ? '' : 'k'}">${msk ? '+' : '-'}${rp(x.jumlah)}</strong></div>`;
+  }).join('') : `<p class="kosong">${kosong}</p>`;
+}
+
 function render(data) {
   lastData = data;
   const sum = (a, j) => a.filter(x => x.jenis === j).reduce((s, x) => s + x.jumlah, 0);
@@ -91,20 +101,9 @@ function render(data) {
   $('masuk').textContent = rp(masuk);
   $('keluar').textContent = rp(keluar);
 
-  const top = bln.filter(x => x.jenis === 'Keluar').sort((a, b) => b.jumlah - a.jumlah).slice(0, 5);
-  $('top').innerHTML = top.length
-    ? top.map(x => `<li><div><span>${esc(x.ket)}</span><b>${rp(x.jumlah)}</b></div><div class="bar"><i style="width:${Math.max(4, x.jumlah / top[0].jumlah * 100)}%"></i></div></li>`).join('')
-    : '<li class="kosong">Belum ada pengeluaran bulan ini</li>';
-
-  const baris = data.map((x, i) => ({...x, i}))
-    .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 15);
-  $('trx').innerHTML = baris.length ? baris.map(x => {
-    const tgl = new Date(x.tanggal + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'short'});
-    const msk = x.jenis === 'Masuk';
-    return `<div class="transaction-row"><span class="transaction-date">${tgl}</span><span class="transaction-name">${esc(x.ket)}</span><strong class="${msk ? '' : 'k'}">${msk ? '+' : '-'}${rp(x.jumlah)}</strong></div>`;
-  }).join('') : '<p class="kosong">Belum ada transaksi</p>';
-
-  fit($('trx')); fit($('top')); // tampilkan sebanyak yang muat di layar
+  $('trx-masuk').innerHTML = rows(data.filter(x => x.jenis === 'Masuk'), 'Belum ada pemasukan');
+  $('trx-keluar').innerHTML = rows(data.filter(x => x.jenis === 'Keluar'), 'Belum ada pengeluaran');
+  fit($('trx-masuk')); fit($('trx-keluar')); // tampilkan sebanyak yang muat di layar
 }
 window.addEventListener('resize', () => lastData && render(lastData));
 
