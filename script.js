@@ -1,9 +1,14 @@
 const $ = id => document.getElementById(id);
 const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SHOLAT = [['Fajr','Subuh'],['Dhuhr','Dzuhur'],['Asr','Ashar'],['Maghrib','Maghrib'],['Isha','Isya']];
 const ym = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-let jadwal = null, chart = null;
+const hm = s => s.slice(0, 5);
+let jadwal = null, waktu = [];
+
+function plus(s, m) {
+  const [h, mi] = hm(s).split(':').map(Number), t = h * 60 + mi + m;
+  return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
 
 function tick() {
   const d = new Date();
@@ -23,16 +28,24 @@ async function loadSholat() {
     }
   } catch (e) { console.error(e); }
   if (!jadwal) return;
-  $('sholat').innerHTML = SHOLAT.map(([k, n]) => `<li data-k="${k}"><span>${n}</span><b>${jadwal[k].slice(0,5)}</b></li>`).join('');
+  waktu = [ // tmb = waktu tambahan (tidak ikut ditandai "berikutnya")
+    {k:'Imsak', n:'Imsak', t:hm(jadwal.Imsak), tmb:1},
+    {k:'Fajr', n:'Subuh', t:hm(jadwal.Fajr)},
+    {k:'Dhuha', n:'Dhuha', t:plus(jadwal.Sunrise, CONFIG.DHUHA_MENIT || 20), tmb:1},
+    {k:'Dhuhr', n:'Dzuhur', t:hm(jadwal.Dhuhr)},
+    {k:'Asr', n:'Ashar', t:hm(jadwal.Asr)},
+    {k:'Maghrib', n:'Maghrib', t:hm(jadwal.Maghrib)},
+    {k:'Isha', n:'Isya', t:hm(jadwal.Isha)}
+  ];
+  $('sholat').innerHTML = waktu.map(w => `<li data-k="${w.k}" class="${w.tmb ? 'tmb' : ''}"><span>${w.n}</span><b>${w.t}</b></li>`).join('');
   markNext(new Date());
 }
 
 function markNext(d) {
-  if (!jadwal) return;
+  if (!waktu.length) return;
   const now = d.getHours() * 60 + d.getMinutes();
-  const nx = SHOLAT.find(([k]) => { const [h, m] = jadwal[k].slice(0,5).split(':'); return +h * 60 + +m > now; });
-  const key = nx ? nx[0] : 'Fajr';
-  document.querySelectorAll('#sholat li').forEach(li => li.classList.toggle('next', li.dataset.k === key));
+  const nx = waktu.find(w => !w.tmb && +w.t.split(':')[0] * 60 + +w.t.split(':')[1] > now) || waktu.find(w => w.k === 'Fajr');
+  document.querySelectorAll('#sholat li').forEach(li => li.classList.toggle('next', li.dataset.k === nx.k));
 }
 
 async function loadData() {
@@ -44,24 +57,18 @@ async function loadData() {
 }
 
 function render(data) {
-  const now = new Date(), sum = (a, j) => a.filter(x => x.jenis === j).reduce((s, x) => s + x.jumlah, 0);
-  const bln = data.filter(x => x.tanggal.startsWith(ym(now)));
+  const sum = (a, j) => a.filter(x => x.jenis === j).reduce((s, x) => s + x.jumlah, 0);
+  const bln = data.filter(x => x.tanggal.startsWith(ym(new Date())));
+  const masuk = sum(bln, 'Masuk'), keluar = sum(bln, 'Keluar'), selisih = masuk - keluar;
   $('saldo').textContent = rp(sum(data, 'Masuk') - sum(data, 'Keluar'));
-  $('masuk').textContent = rp(sum(bln, 'Masuk'));
-  $('keluar').textContent = rp(sum(bln, 'Keluar'));
+  $('ket-saldo').textContent = selisih >= 0 ? 'Bulan ini kas bertambah ' + rp(selisih) : 'Bulan ini kas berkurang ' + rp(-selisih);
+  $('masuk').textContent = rp(masuk);
+  $('keluar').textContent = rp(keluar);
 
-  const labels = [], mi = [], ke = [];
-  for (let i = 5; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1), m = data.filter(x => x.tanggal.startsWith(ym(d)));
-    labels.push(d.toLocaleDateString('id-ID', {month:'short'})); mi.push(sum(m, 'Masuk')); ke.push(sum(m, 'Keluar'));
-  }
-  const ds = [{label:'Pemasukan',data:mi,backgroundColor:'#7fd1a0'},{label:'Pengeluaran',data:ke,backgroundColor:'#ee9a76'}];
-  if (chart) { chart.data.labels = labels; chart.data.datasets = ds; chart.update(); }
-  else chart = new Chart($('chart'), {type:'bar', data:{labels, datasets:ds}, options:{
-    maintainAspectRatio:false, animation:false,
-    plugins:{legend:{labels:{color:'#f3ecd9',font:{size:14}}}},
-    scales:{x:{ticks:{color:'#9fb8b1',font:{size:14}},grid:{display:false}},
-            y:{ticks:{color:'#9fb8b1',callback:v=>(v/1e6)+' jt'},grid:{color:'#24504a'}}}}});
+  const top = bln.filter(x => x.jenis === 'Keluar').sort((a, b) => b.jumlah - a.jumlah).slice(0, 4);
+  $('top').innerHTML = top.length
+    ? top.map(x => `<li><div><span>${esc(x.ket)}</span><b>${rp(x.jumlah)}</b></div><div class="bar"><i style="width:${Math.max(4, x.jumlah / top[0].jumlah * 100)}%"></i></div></li>`).join('')
+    : '<li class="kosong">Belum ada pengeluaran bulan ini</li>';
 
   $('trx').innerHTML = data.map((x, i) => ({...x, i}))
     .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 8)
