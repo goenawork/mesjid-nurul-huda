@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Input transaksi</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body class="input">
+<form id="f">
+  <h1>Input transaksi</h1>
+  <label>PIN<input id="pin" type="password" required></label>
+  <label>Tanggal<input id="tgl" type="date" required></label>
+  <label>Jenis<select id="jenis"><option>Masuk</option><option>Keluar</option></select></label>
+  <label>Keterangan<input id="ket" maxlength="120" required></label>
+  <label>Jumlah (Rp)<input id="jml" type="number" min="1" step="1" inputmode="numeric" required></label>
+  <button id="btn">Simpan transaksi</button>
+  <p id="msg"></p>
+</form>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('tgl').value = new Date().toLocaleDateString('en-CA');
+$('pin').value = sessionStorage.getItem('pin') || '';
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('btn').disabled = true; $('msg').textContent = 'Menyimpan...';
+  sessionStorage.setItem('pin', $('pin').value);
+  try {
+    const r = await (await fetch(CONFIG.API, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({
+      action:'add', pin:$('pin').value, tanggal:$('tgl').value, jenis:$('jenis').value, keterangan:$('ket').value, jumlah:$('jml').value})})).json();
+    $('msg').textContent = r.ok ? 'Tersimpan.' : 'Gagal: ' + r.error;
+    if (r.ok) { $('ket').value = ''; $('jml').value = ''; $('ket').focus(); }
+  } catch (err) { $('msg').textContent = 'Gagal terhubung, coba lagi.'; }
+  $('btn').disabled = false;
+};
+</script>
+</body></html>
