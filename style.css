@@ -104,7 +104,6 @@ body {
 .kiri { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: .9em; min-height: 0; }
 .dua { display: grid; grid-template-columns: 1fr 1fr; gap: .9em; }
 
-
 /* SALDO */
 .balance-card {
   position: relative; overflow: hidden;
@@ -115,18 +114,10 @@ body {
   background: linear-gradient(115deg, #007b56, #008b60 65%, #006d4d);
   box-shadow: 0 5px 15px rgba(0,90,60,.08);
 }
-
 .balance-decoration {
-  position: absolute;
-  right: 0;            /* Diubah dari 2% agar menempel pas di sisi kanan */
-  bottom: 0%;        /* Sedikit turun agar kubah/menara atas tidak terpotong habis saat dibesarkan */
-  height: 180%;        /* Diperbesar dari 100% (sesuaikan antara 125% - 155%) */
-  aspect-ratio: 650 / 698;
-  background: url(masjid-siluet.png) no-repeat right bottom / contain;
-  opacity: .13;
-  pointer-events: none;
+  position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 800 / 353;
+  background: url(masjid-siluet.png) no-repeat right bottom / contain; opacity: .14;
 }
-
 .card-label { font-size: 1.5em; font-weight: 600; z-index: 1; }
 .balance-card h2 {
   font-size: 4.4em; line-height: 1.1; font-weight: 800; letter-spacing: -.03em;
