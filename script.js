@@ -53,9 +53,28 @@ function markNext(d) {
 async function loadData() {
   try {
     const r = await (await fetch(CONFIG.API)).json();
+    setPengumuman(r.pengumuman);
     render(r.data);
     $('upd').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
   } catch (e) { $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti'; }
+}
+
+let pengList = [], pengIdx = 0, pengTimer = null;
+function tampilPeng(i, animasi) {
+  const p = $('peng-teks'), tulis = () => {
+    p.textContent = pengList[i]; p.classList.remove('out');
+    $('peng-no').textContent = pengList.length > 1 ? (i + 1) + '/' + pengList.length : '';
+  };
+  if (animasi) { p.classList.add('out'); setTimeout(tulis, 350); } else tulis();
+}
+function setPengumuman(list) {
+  list = Array.isArray(list) ? list : [];
+  if (JSON.stringify(list) === JSON.stringify(pengList)) return;
+  pengList = list; pengIdx = 0; clearInterval(pengTimer);
+  $('peng').hidden = !list.length;
+  if (!list.length) return;
+  tampilPeng(0, false);
+  if (list.length > 1) pengTimer = setInterval(() => { pengIdx = (pengIdx + 1) % pengList.length; tampilPeng(pengIdx, true); }, 10000);
 }
 
 let lastData = null;
