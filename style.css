@@ -119,8 +119,8 @@ body {
 .balance-decoration {
   position: absolute;
   right: 0;            /* Diubah dari 2% agar menempel pas di sisi kanan */
-  bottom: -10%;        /* Sedikit turun agar kubah/menara atas tidak terpotong habis saat dibesarkan */
-  height: 140%;        /* Diperbesar dari 100% (sesuaikan antara 125% - 155%) */
+  bottom: 0%;        /* Sedikit turun agar kubah/menara atas tidak terpotong habis saat dibesarkan */
+  height: 125%;        /* Diperbesar dari 100% (sesuaikan antara 125% - 155%) */
   aspect-ratio: 650 / 698;
   background: url(masjid-siluet.png) no-repeat right bottom / contain;
   opacity: .13;
