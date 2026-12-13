@@ -3,6 +3,7 @@ const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ym = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 const hm = s => s.slice(0, 5);
+const T = '\uFE0E'; // paksa ikon tampil sebagai simbol, bukan emoji
 let jadwal = null, waktu = [];
 
 function plus(s, m) {
@@ -29,15 +30,16 @@ async function loadSholat() {
   } catch (e) { console.error(e); }
   if (!jadwal) return;
   waktu = [ // tmb = waktu tambahan (tidak ikut ditandai "berikutnya")
-    {k:'Imsak', n:'Imsak', t:hm(jadwal.Imsak), tmb:1},
-    {k:'Fajr', n:'Subuh', t:hm(jadwal.Fajr)},
-    {k:'Dhuha', n:'Dhuha', t:plus(jadwal.Sunrise, CONFIG.DHUHA_MENIT || 20), tmb:1},
-    {k:'Dhuhr', n:'Dzuhur', t:hm(jadwal.Dhuhr)},
-    {k:'Asr', n:'Ashar', t:hm(jadwal.Asr)},
-    {k:'Maghrib', n:'Maghrib', t:hm(jadwal.Maghrib)},
-    {k:'Isha', n:'Isya', t:hm(jadwal.Isha)}
+    {k:'Imsak', n:'Imsak', i:'☾', t:hm(jadwal.Imsak), tmb:1},
+    {k:'Fajr', n:'Subuh', i:'✧', t:hm(jadwal.Fajr)},
+    {k:'Dhuha', n:'Dhuha', i:'☼', t:plus(jadwal.Sunrise, CONFIG.DHUHA_MENIT || 24), tmb:1},
+    {k:'Dhuhr', n:'Dzuhur', i:'☀', t:hm(jadwal.Dhuhr)},
+    {k:'Asr', n:'Ashar', i:'◐', t:hm(jadwal.Asr)},
+    {k:'Maghrib', n:'Maghrib', i:'◑', t:hm(jadwal.Maghrib)},
+    {k:'Isha', n:'Isya', i:'☽', t:hm(jadwal.Isha)}
   ];
-  $('sholat').innerHTML = waktu.map(w => `<li data-k="${w.k}" class="${w.tmb ? 'tmb' : ''}"><span>${w.n}</span><b>${w.t}</b></li>`).join('');
+  $('sholat').innerHTML = waktu.map(w =>
+    `<li class="prayer-item" data-k="${w.k}"><span class="prayer-icon">${w.i + T}</span><div><span class="prayer-name">${w.n}</span><strong>${w.t}</strong></div></li>`).join('');
   markNext(new Date());
 }
 
@@ -45,14 +47,14 @@ function markNext(d) {
   if (!waktu.length) return;
   const now = d.getHours() * 60 + d.getMinutes();
   const nx = waktu.find(w => !w.tmb && +w.t.split(':')[0] * 60 + +w.t.split(':')[1] > now) || waktu.find(w => w.k === 'Fajr');
-  document.querySelectorAll('#sholat li').forEach(li => li.classList.toggle('next', li.dataset.k === nx.k));
+  document.querySelectorAll('.prayer-item').forEach(li => li.classList.toggle('active', li.dataset.k === nx.k));
 }
 
 async function loadData() {
   try {
     const r = await (await fetch(CONFIG.API)).json();
     render(r.data);
-    $('upd').textContent = 'Data diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
+    $('upd').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
   } catch (e) { $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti'; }
 }
 
@@ -61,22 +63,22 @@ function render(data) {
   const bln = data.filter(x => x.tanggal.startsWith(ym(new Date())));
   const masuk = sum(bln, 'Masuk'), keluar = sum(bln, 'Keluar'), selisih = masuk - keluar;
   $('saldo').textContent = rp(sum(data, 'Masuk') - sum(data, 'Keluar'));
+  $('panah').textContent = selisih >= 0 ? '↗' : '↘';
   $('ket-saldo').textContent = selisih >= 0 ? 'Bulan ini kas bertambah ' + rp(selisih) : 'Bulan ini kas berkurang ' + rp(-selisih);
   $('masuk').textContent = rp(masuk);
   $('keluar').textContent = rp(keluar);
 
-  const top = bln.filter(x => x.jenis === 'Keluar').sort((a, b) => b.jumlah - a.jumlah).slice(0, 4);
-  $('top').innerHTML = top.length
-    ? top.map(x => `<li><div><span>${esc(x.ket)}</span><b>${rp(x.jumlah)}</b></div><div class="bar"><i style="width:${Math.max(4, x.jumlah / top[0].jumlah * 100)}%"></i></div></li>`).join('')
-    : '<li class="kosong">Belum ada pengeluaran bulan ini</li>';
-
-  $('trx').innerHTML = data.map((x, i) => ({...x, i}))
-    .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 8)
-    .map(x => `<tr><td>${new Date(x.tanggal + 'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td>
-      <td class="ket">${esc(x.ket)}</td><td class="${x.jenis === 'Masuk' ? 'm' : 'k'}">${x.jenis === 'Masuk' ? '+' : '-'}${rp(x.jumlah)}</td></tr>`).join('');
+  const baris = data.map((x, i) => ({...x, i}))
+    .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 8);
+  $('trx').innerHTML = baris.length ? baris.map(x => {
+    const tgl = new Date(x.tanggal + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'short'});
+    const msk = x.jenis === 'Masuk';
+    return `<div class="transaction-row"><span class="transaction-date">${tgl}</span><span class="transaction-name">${esc(x.ket)}</span><strong class="${msk ? '' : 'k'}">${msk ? '+' : '-'}${rp(x.jumlah)}</strong></div>`;
+  }).join('') : '<p class="kosong">Belum ada transaksi</p>';
 }
 
 $('nama').textContent = CONFIG.NAMA;
+$('nama2').textContent = CONFIG.NAMA;
 document.title = 'Kas ' + CONFIG.NAMA;
 tick(); setInterval(tick, 1000);
 loadSholat(); setInterval(loadSholat, 3600e3);
