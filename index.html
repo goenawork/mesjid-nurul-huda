@@ -11,6 +11,7 @@
 <body>
   <main class="dashboard">
 
+    <div class="top">
     <header class="top-header">
       <div class="header-brand">
         <img class="mosque-icon" src="masjid-ikon.png" alt="">
@@ -23,6 +24,7 @@
     </header>
 
     <ul class="prayer-section" id="sholat"></ul>
+    </div>
 
     <section class="content-area">
 
@@ -37,26 +39,25 @@
           </div>
         </div>
 
-        <div class="dua">
-          <div class="summary-card">
-            <div class="summary-icon income-icon"><span>≋</span></div>
-            <div class="summary-info"><span>Pemasukan Bulan Ini</span><strong id="masuk">-</strong></div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-icon expense-icon"><span>−</span></div>
-            <div class="summary-info"><span>Pengeluaran Bulan Ini</span><strong id="keluar" class="k">-</strong></div>
-          </div>
+        <div class="summary-card">
+          <div class="summary-icon income-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <div class="summary-info"><span>Pemasukan Bulan Ini</span><strong id="masuk">-</strong></div>
         </div>
+        <div class="summary-card">
+          <div class="summary-icon expense-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 10v7h-7"/></svg></div>
+          <div class="summary-info"><span>Pengeluaran Bulan Ini</span><strong id="keluar" class="k">-</strong></div>
+        </div>
+      </div>
 
+      <div class="ls">
         <div class="transaction-card list-masuk">
           <div class="card-heading"><h3>Pemasukan Terbaru</h3></div>
           <div class="transaction-list" id="trx-masuk"></div>
         </div>
-      </div>
-
-      <div class="transaction-card list-keluar">
-        <div class="card-heading"><h3>Pengeluaran Terbaru</h3></div>
-        <div class="transaction-list" id="trx-keluar"></div>
+        <div class="transaction-card list-keluar">
+          <div class="card-heading"><h3>Pengeluaran Terbaru</h3></div>
+          <div class="transaction-list" id="trx-keluar"></div>
+        </div>
       </div>
 
     </section>
