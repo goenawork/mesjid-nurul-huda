@@ -32,6 +32,7 @@ async function loadSholat() {
   waktu = [ // tmb = waktu tambahan (tidak ikut ditandai "berikutnya")
     {k:'Imsak', n:'Imsak', i:'☾', t:hm(jadwal.Imsak), tmb:1},
     {k:'Fajr', n:'Subuh', i:'✧', t:hm(jadwal.Fajr)},
+    {k:'Sunrise', n:'Terbit', i:'◔', t:hm(jadwal.Sunrise), tmb:1},
     {k:'Dhuha', n:'Dhuha', i:'☼', t:plus(jadwal.Sunrise, CONFIG.DHUHA_MENIT || 24), tmb:1},
     {k:'Dhuhr', n:'Dzuhur', i:'☀', t:hm(jadwal.Dhuhr)},
     {k:'Asr', n:'Ashar', i:'◐', t:hm(jadwal.Asr)},
