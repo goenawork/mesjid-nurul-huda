@@ -19,6 +19,7 @@ function tick() {
 }
 
 async function loadSholat() {
+  if (!$('sholat')) return; // halaman Jumat tidak memakai jadwal sholat
   const key = 'sholat-' + new Date().toLocaleDateString('en-CA');
   try {
     jadwal = JSON.parse(localStorage.getItem(key));
@@ -55,9 +56,20 @@ async function loadData() {
   try {
     const r = await (await fetch(CONFIG.API)).json();
     setPengumuman(r.pengumuman);
+    setPetugas(r.petugas);
     render(r.data);
     $('upd').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
   } catch (e) { $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti'; }
+}
+
+function setPetugas(p) {
+  if (!$('petugas')) return;
+  const nama = v => (v && String(v).trim()) || 'Belum diisi';
+  $('p-tgl').textContent = p ? new Date(p.tanggal + 'T00:00:00').toLocaleDateString('id-ID', {weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '';
+  $('p-khotib').textContent = nama(p && p.khotib);
+  $('p-imam').textContent = nama(p && p.imam);
+  $('p-muadzin').textContent = nama(p && p.muadzin);
+  $('petugas').classList.toggle('belum', !p);
 }
 
 let pengList = [], pengIdx = 0, pengTimer = null;
