@@ -234,6 +234,34 @@ body {
   .footer { font-size: .8em; }
 }
 
+/* PETUGAS JUMAT (menggantikan jadwal sholat di jumat.html) */
+.petugas {
+  display: grid; grid-template-columns: .9fr 1fr 1fr 1fr; gap: .4em;
+  padding: .7em 3.5% 1.1em; align-items: stretch;
+}
+.petugas-judul { color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 .6em; gap: .15em; }
+.petugas-judul span { font-size: 1.05em; opacity: .85; }
+.petugas-judul strong { font-size: 1.1em; font-weight: 700; line-height: 1.25; }
+.petugas-item {
+  min-height: 4.4em; padding: .6em 1.3em; color: #fff; background: rgba(255,255,255,.12);
+  border-radius: 1em; display: flex; flex-direction: column; justify-content: center; gap: .1em;
+}
+.petugas-item .peran { font-size: .95em; opacity: .85; }
+.petugas-item strong {
+  font-size: 1.5em; font-weight: 700; line-height: 1.2;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.petugas.belum .petugas-item strong { opacity: .6; font-weight: 500; }
+@media (max-width: 900px), (max-height: 560px) {
+  .petugas { padding: .6em .8em .9em; }
+}
+@media (max-width: 640px) {
+  .petugas { grid-template-columns: repeat(3, 1fr); }
+  .petugas-judul { grid-column: 1 / -1; padding: 0 .2em .3em; }
+  .petugas-item { padding: .6em .7em; min-height: 0; }
+  .petugas-item strong { font-size: 1.05em; }
+}
+
 /* HALAMAN INPUT */
 body.input { display: block; overflow: auto; height: auto; padding: 1.5em; font-size: 17px; }
 .input form { max-width: 420px; margin: auto; display: flex; flex-direction: column; gap: 1em; }
