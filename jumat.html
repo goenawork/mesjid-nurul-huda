@@ -3,156 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kas Mesjid - Petugas Jumat</title>
+  <title>Kas Mesjid</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="icon" type="image/png" sizes="192x192" href="masjid-ikon.png">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Styling khusus area Petugas Jumat (menggantikan jadwal sholat) */
-    .jumat-section {
-      padding: .2em 4.5% 1.15em;
-    }
-    .jumat-header {
-      display: flex;
-      align-items: center;
-      gap: .6em;
-      margin-bottom: .55em;
-      color: rgba(255, 255, 255, .9);
-      font-size: .95em;
-      font-weight: 600;
-    }
-    .jumat-badge {
-      background: rgba(255, 255, 255, .18);
-      border: 1px solid rgba(255, 255, 255, .2);
-      color: #fff;
-      padding: .2em .75em;
-      border-radius: 2em;
-      font-size: .85em;
-      font-weight: 700;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-    }
-    .jumat-grid {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: .8em;
-    }
-    .jumat-card {
-      background: rgba(255, 255, 255, .13);
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 1em;
-      padding: .75em 1.2em;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: .9em;
-    }
-    .jumat-icon {
-      width: 2.6em;
-      height: 2.6em;
-      border-radius: .75em;
-      background: rgba(255, 255, 255, .18);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: #d6f2e2;
-    }
-    .jumat-icon svg {
-      width: 1.4em;
-      height: 1.4em;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .jumat-info {
-      display: flex;
-      flex-direction: column;
-      gap: .1em;
-      min-width: 0;
-    }
-    .jumat-role {
-      font-size: .85em;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: #d6f2e2;
-      font-weight: 700;
-    }
-    .jumat-name {
-      font-size: 1.45em;
-      font-weight: 800;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    @media (max-width: 900px), (max-height: 560px) {
-      .jumat-section { padding: .2em 1em 1em; }
-      .jumat-grid { grid-template-columns: repeat(3, 1fr); gap: .5em; }
-      .jumat-card { padding: .6em .8em; gap: .6em; }
-      .jumat-name { font-size: 1.05em; }
-    }
-    @media (max-width: 640px) {
-      .jumat-grid { grid-template-columns: 1fr; }
-      .jumat-header { flex-wrap: wrap; }
-      .jumat-name { white-space: normal; font-size: 1.2em; }
-    }
-  </style>
 </head>
 <body>
   <main class="dashboard">
 
     <div class="top">
-      <header class="top-header">
-        <div class="header-brand">
-          <img class="mosque-icon" src="masjid-ikon.png" alt="">
-          <h1 id="nama"></h1>
-        </div>
-        <div class="header-clock">
-          <div class="clock-time" id="jam">--:--:--</div>
-          <div class="clock-date" id="tgl"></div>
-        </div>
-      </header>
+    <header class="top-header">
+      <div class="header-brand">
+        <img class="mosque-icon" src="masjid-ikon.png" alt="">
+        <h1 id="nama"></h1>
+      </div>
+      <div class="header-clock">
+        <div class="clock-time" id="jam">--:--:--</div>
+        <div class="clock-date" id="tgl"></div>
+      </div>
+    </header>
 
-      <section class="jumat-section" aria-label="Petugas Sholat Jumat">
-        <div class="jumat-header">
-          <span class="jumat-badge">Petugas Jumat</span>
-          <span id="jumat-tgl">Memuat tanggal...</span>
-        </div>
-        <ul class="jumat-grid">
-          <li class="jumat-card">
-            <div class="jumat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-            </div>
-            <div class="jumat-info">
-              <span class="jumat-role">Khotib</span>
-              <strong class="jumat-name" id="ptg-khotib">-</strong>
-            </div>
-          </li>
-          <li class="jumat-card">
-            <div class="jumat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <div class="jumat-info">
-              <span class="jumat-role">Imam</span>
-              <strong class="jumat-name" id="ptg-imam">-</strong>
-            </div>
-          </li>
-          <li class="jumat-card">
-            <div class="jumat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            </div>
-            <div class="jumat-info">
-              <span class="jumat-role">Muadzin</span>
-              <strong class="jumat-name" id="ptg-muadzin">-</strong>
-            </div>
-          </li>
-        </ul>
-      </section>
+    <div class="petugas" id="petugas">
+      <div class="petugas-judul"><span>Petugas Sholat Jumat</span><strong id="p-tgl"></strong></div>
+      <div class="petugas-item"><span class="peran">Khotib</span><strong id="p-khotib">-</strong></div>
+      <div class="petugas-item"><span class="peran">Imam</span><strong id="p-imam">-</strong></div>
+      <div class="petugas-item"><span class="peran">Muadzin</span><strong id="p-muadzin">-</strong></div>
+    </div>
     </div>
 
     <section class="content-area">
@@ -206,103 +82,7 @@
     </footer>
 
   </main>
-
   <script src="config.js"></script>
-  <script>
-    const $ = id => document.getElementById(id);
-    const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const ym = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-
-    function tick() {
-      const d = new Date();
-      $('jam').textContent = d.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).replace(/\./g, ':');
-      $('tgl').textContent = d.toLocaleDateString('id-ID', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    }
-
-    // Jika tanggal dari API kosong, otomatis hitung tanggal Jumat terdekat (hari ini jika Jumat)
-    function jumatTerdekat() {
-      const d = new Date();
-      const selisih = (5 - d.getDay() + 7) % 7;
-      d.setDate(d.getDate() + selisih);
-      return d.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-    }
-
-    function setPetugas(p) {
-      const data = p || {};
-      $('jumat-tgl').textContent = data.tanggal || jumatTerdekat();
-      $('ptg-khotib').textContent = data.khotib || '-';
-      $('ptg-imam').textContent = data.imam || '-';
-      $('ptg-muadzin').textContent = data.muadzin || '-';
-    }
-
-    async function loadData() {
-      try {
-        const r = await (await fetch(CONFIG.API)).json();
-        setPengumuman(r.pengumuman);
-        setPetugas(r.petugas);
-        render(r.data);
-        $('upd').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
-      } catch (e) {
-        $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti';
-      }
-    }
-
-    let pengList = [], pengIdx = 0, pengTimer = null;
-    function tampilPeng(i, animasi) {
-      const p = $('peng-teks'), tulis = () => {
-        p.textContent = pengList[i]; p.classList.remove('out');
-        $('peng-no').textContent = pengList.length > 1 ? (i + 1) + '/' + pengList.length : '';
-      };
-      if (animasi) { p.classList.add('out'); setTimeout(tulis, 350); } else tulis();
-    }
-    function setPengumuman(list) {
-      list = Array.isArray(list) ? list : [];
-      if (JSON.stringify(list) === JSON.stringify(pengList)) return;
-      pengList = list; pengIdx = 0; clearInterval(pengTimer);
-      $('peng').hidden = !list.length;
-      if (!list.length) return;
-      tampilPeng(0, false);
-      if (list.length > 1) pengTimer = setInterval(() => { pengIdx = (pengIdx + 1) % pengList.length; tampilPeng(pengIdx, true); }, 10000);
-    }
-
-    let lastData = null;
-    const fit = el => { while (el.scrollHeight > el.clientHeight + 1 && el.children.length > 1) el.lastElementChild.remove(); };
-
-    function rows(arr, kosong) {
-      const b = arr.map((x, i) => ({...x, i}))
-        .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.i - a.i).slice(0, 15);
-      return b.length ? b.map(x => {
-        const tgl = new Date(x.tanggal + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'short'});
-        const msk = x.jenis === 'Masuk';
-        return `<div class="transaction-row"><span class="transaction-date">${tgl}</span><span class="transaction-name">${esc(x.ket)}</span><strong class="${msk ? '' : 'k'}">${msk ? '+' : '-'}${rp(x.jumlah)}</strong></div>`;
-      }).join('') : `<p class="kosong">${kosong}</p>`;
-    }
-
-    function render(data) {
-      lastData = data;
-      const sum = (a, j) => a.filter(x => x.jenis === j).reduce((s, x) => s + x.jumlah, 0);
-      const bln = data.filter(x => x.tanggal.startsWith(ym(new Date())));
-      const masuk = sum(bln, 'Masuk'), keluar = sum(bln, 'Keluar'), selisih = masuk - keluar;
-      $('saldo').textContent = rp(sum(data, 'Masuk') - sum(data, 'Keluar'));
-      $('panah').textContent = selisih >= 0 ? '↗' : '↘';
-      $('ket-saldo').textContent = selisih >= 0 ? 'Bulan ini kas bertambah ' + rp(selisih) : 'Bulan ini kas berkurang ' + rp(-selisih);
-      $('masuk').textContent = rp(masuk);
-      $('keluar').textContent = rp(keluar);
-
-      $('trx-masuk').innerHTML = rows(data.filter(x => x.jenis === 'Masuk'), 'Belum ada pemasukan');
-      $('trx-keluar').innerHTML = rows(data.filter(x => x.jenis === 'Keluar'), 'Belum ada pengeluaran');
-      fit($('trx-masuk')); fit($('trx-keluar'));
-    }
-    window.addEventListener('resize', () => lastData && render(lastData));
-
-    $('nama').textContent = CONFIG.NAMA;
-    $('nama2').textContent = CONFIG.NAMA;
-    document.title = 'Kas ' + CONFIG.NAMA;
-    tick(); setInterval(tick, 1000);
-    setPetugas(null);
-    loadData(); setInterval(loadData, CONFIG.REFRESH_MENIT * 60e3);
-    setInterval(() => location.reload(), 6 * 3600e3);
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
