@@ -1,0 +1,572 @@
+:root {
+  --emerald-950: #062c22;
+  --emerald-900: #094536;
+  --emerald-800: #0d5c48;
+  --emerald-600: #118a6b;
+  --emerald-500: #16a37d;
+  --emerald-100: #e7f6f1;
+  --emerald-50:  #f2faf7;
+
+  --coral-600:   #c24136;
+  --coral-100:   #fdeceb;
+  --coral-50:    #fff4f3;
+
+  --bg:          #f4f7f6;
+  --surface:     #ffffff;
+  --text:        #0f172a;
+  --text-muted:  #64748b;
+  --border:      #e2e8e6;
+
+  --radius-xl:   22px;
+  --radius-lg:   16px;
+  --radius-md:   12px;
+  --shadow-sm:   0 4px 16px rgba(6, 44, 34, 0.05);
+  --shadow-md:   0 12px 28px rgba(6, 44, 34, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: clamp(320px, 31vw, 440px) 1fr;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ================= SIDEBAR KIRI ================= */
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 26px 24px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(22, 163, 125, 0.28) 0%, transparent 55%),
+    linear-gradient(165deg, var(--emerald-900) 0%, var(--emerald-950) 100%);
+  border-top-right-radius: 26px;
+  border-bottom-right-radius: 26px;
+  box-shadow: 6px 0 28px rgba(6, 44, 34, 0.18);
+  overflow: hidden;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo svg {
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+}
+
+.brand-text h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-text p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 3px;
+}
+
+/* Jam & Tanggal */
+.clock-block {
+  padding: 4px 0 8px;
+}
+
+.clock-time {
+  font-size: clamp(2.8rem, 4.2vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.date-pill,
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+/* Petugas Sholat Jumat */
+.petugas-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.section-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.petugas-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.petugas-date svg {
+  width: 17px;
+  height: 17px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.petugas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.petugas-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.petugas-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.petugas-icon svg {
+  width: 20px;
+  height: 20px;
+  color: #ecfdf5;
+}
+
+.petugas-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.petugas-info span {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.petugas-info strong {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.petugas-section.belum .petugas-info strong {
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+/* Pengumuman */
+.peng-card {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.peng-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.22);
+  color: #d1fae5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.peng-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.peng-body {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+#peng-teks {
+  transition: opacity 0.35s ease;
+}
+
+#peng-teks.out {
+  opacity: 0;
+}
+
+.peng-no {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ================= KONTEN KANAN ================= */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px 16px;
+  min-width: 0;
+  height: 100vh;
+}
+
+/* Baris Atas: Saldo + KPI */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.saldo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px;
+  border-radius: var(--radius-xl);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-600) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.saldo-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 8px;
+}
+
+.saldo-value {
+  font-size: clamp(2.1rem, 3.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.saldo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.saldo-arrow {
+  font-weight: 700;
+}
+
+.kpi-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+.kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-in {
+  background: var(--emerald-50);
+  border-color: #d6ede4;
+}
+
+.kpi-out {
+  background: var(--coral-50);
+  border-color: #f6dcd9;
+}
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kpi-in .kpi-icon {
+  background: var(--emerald-100);
+  color: var(--emerald-800);
+}
+
+.kpi-out .kpi-icon {
+  background: var(--coral-100);
+  color: var(--coral-600);
+}
+
+.kpi-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpi-text span {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-text strong {
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-in .kpi-text strong {
+  color: var(--emerald-900);
+}
+
+.kpi-out .kpi-text strong {
+  color: var(--coral-600);
+}
+
+/* Baris Bawah: Mutasi */
+.ledger-card {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ledger-divider {
+  background: var(--border);
+  height: 100%;
+}
+
+.ledger-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ledger-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.ledger-title h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-in {
+  background: var(--emerald-500);
+}
+
+.dot-out {
+  background: #e15241;
+}
+
+.transaction-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-row {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f3f2;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-date {
+  display: inline-flex;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: #f1f5f4;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.transaction-name {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.transaction-row strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--emerald-800);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-row strong.k {
+  color: var(--coral-600);
+}
+
+.kosong {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 16px 0;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Responsif untuk layar kecil / tablet */
+@media (max-width: 960px) {
+  html, body {
+    overflow: auto;
+    height: auto;
+  }
+  .dashboard {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .sidebar {
+    border-radius: 0 0 24px 24px;
+  }
+  .main {
+    height: auto;
+  }
+  .summary-grid,
+  .ledger-card {
+    grid-template-columns: 1fr;
+  }
+  .ledger-divider {
+    height: 1px;
+    width: 100%;
+    margin: 18px 0;
+  }
+  .footer {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
