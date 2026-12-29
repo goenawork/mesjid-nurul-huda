@@ -52,14 +52,21 @@ function markNext(d) {
   document.querySelectorAll('.prayer-item').forEach(li => li.classList.toggle('active', li.dataset.k === nx.k));
 }
 
+function setLive(ok) {
+  if (!$('live')) return;
+  $('live').classList.toggle('off', !ok);
+  $('live-txt').textContent = ok ? 'Live' : 'Offline';
+}
+
 async function loadData() {
   try {
     const r = await (await fetch(CONFIG.API)).json();
     setPengumuman(r.pengumuman);
     setPetugas(r.petugas);
     render(r.data);
+    setLive(true);
     $('upd').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'}).replace('.', ':');
-  } catch (e) { $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti'; }
+  } catch (e) { setLive(false); $('upd').textContent = 'Data belum bisa dimuat, mencoba lagi nanti'; }
 }
 
 function setPetugas(p) {
