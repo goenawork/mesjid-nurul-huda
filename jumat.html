@@ -1,88 +1,180 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kas Mesjid</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kas DKM Mesjid Nurul Huda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="jumat.css" />
 </head>
 <body>
-  <main class="dashboard">
-
-    <div class="top">
-    <header class="top-header">
-      <div class="header-brand">
-        <img class="mosque-icon" src="masjid-ikon.png" alt="">
-        <h1 id="nama"></h1>
+  <div class="dashboard">
+    <!-- SIDEBAR KIRI (HIJAU) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.2c.4 0 .7.3.7.7v.9c2.8.5 4.8 2.9 4.8 5.8v.6h.8c.4 0 .7.3.7.7v9.4h1.3c.4 0 .7.3.7.7s-.3.7-.7.7H3.7c-.4 0-.7-.3-.7-.7s.3-.7.7-.7H5v-9.4c0-.4.3-.7.7-.7h.8v-.6c0-2.9 2-5.3 4.8-5.8v-.9c0-.4.3-.7.7-.7Zm-1.2 13.6v4.5h2.4v-4.5c0-.7-.5-1.2-1.2-1.2s-1.2.5-1.2 1.2Zm-3.1-.4v4.9h1.7v-4.9c0-.5-.4-.9-.9-.9s-.8.4-.8.9Zm6.9 0v4.9h1.7v-4.9c0-.5-.4-.9-.8-.9s-.9.4-.9.9Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="nama">DKM Mesjid Nurul Huda</h1>
+          <p id="alamat">Kp. Leuwinutug RW. 04 Desa Batulayang</p>
+        </div>
       </div>
-      <div class="header-clock">
-        <div class="clock-time" id="jam">--:--:--</div>
-        <div class="clock-date" id="tgl"></div>
+
+      <div class="clock-block">
+        <div class="clock-time" id="jam">00:00:00</div>
+        <div class="clock-meta">
+          <span class="date-pill" id="tgl">-</span>
+          <span class="live-pill"><span class="live-dot"></span>Live</span>
+        </div>
       </div>
-    </header>
 
-    <div class="petugas" id="petugas">
-      <div class="petugas-judul"><span>Petugas Sholat Jumat</span><strong id="p-tgl"></strong></div>
-      <div class="petugas-item"><span class="peran">Khotib</span><strong id="p-khotib">-</strong></div>
-      <div class="petugas-item"><span class="peran">Imam</span><strong id="p-imam">-</strong></div>
-      <div class="petugas-item"><span class="peran">Muadzin</span><strong id="p-muadzin">-</strong></div>
-    </div>
-    </div>
+      <section class="petugas-section" id="petugas">
+        <div class="section-label">PETUGAS SHOLAT JUMAT</div>
+        <div class="petugas-date">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="p-tgl">-</span>
+        </div>
 
-    <section class="content-area">
+        <div class="petugas-list">
+          <div class="petugas-card">
+            <div class="petugas-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="7" r="3.5"></circle>
+                <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v.5H5v-.5Z"></path>
+              </svg>
+            </div>
+            <div class="petugas-info">
+              <span>Khotib</span>
+              <strong id="p-khotib">Belum diisi</strong>
+            </div>
+          </div>
 
-      <div class="kiri">
-        <div class="balance-card">
-          <div class="balance-decoration"></div>
-          <span class="card-label">Saldo Kas</span>
-          <h2 id="saldo">Rp 0</h2>
-          <div class="balance-growth">
-            <span class="growth-icon" id="panah">↗</span>
-            <span id="ket-saldo"></span>
+          <div class="petugas-card">
+            <div class="petugas-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4c-1.5 2-4 5.5-4 8.5a4 4 0 0 0 8 0C16 9.5 13.5 6 12 4Z"></path>
+                <path d="M8 20c0-2.5 1.8-4 4-4s4 1.5 4 4"></path>
+              </svg>
+            </div>
+            <div class="petugas-info">
+              <span>Imam</span>
+              <strong id="p-imam">Belum diisi</strong>
+            </div>
+          </div>
+
+          <div class="petugas-card">
+            <div class="petugas-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path>
+                <path d="M6 11a1 1 0 1 0-2 0 8 8 0 0 0 7 7.94V21H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.06A8 8 0 0 0 20 11a1 1 0 1 0-2 0 6 6 0 1 1-12 0Z"></path>
+              </svg>
+            </div>
+            <div class="petugas-info">
+              <span>Muadzin</span>
+              <strong id="p-muadzin">Belum diisi</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="peng-card" id="peng" hidden>
+        <div class="peng-header">
+          <span class="peng-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 10v4a1 1 0 0 0 1 1h2.2l3.8 4.4A1 1 0 0 0 11.7 19V5a1 1 0 0 0-1.7-.7L6.2 8.7H4a1 1 0 0 0-1 1.3Zm13.5 2a3.5 3.5 0 0 0-1.8-3.06v6.12A3.5 3.5 0 0 0 16.5 12Z"></path>
+            </svg>
+            Pengumuman
+          </span>
+        </div>
+        <p class="peng-body">
+          <span id="peng-teks"></span>
+          <span class="peng-no" id="peng-no"></span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- KONTEN KANAN (KEUANGAN) -->
+    <main class="main">
+      <!-- BARIS ATAS: SALDO + KPI -->
+      <section class="summary-grid">
+        <div class="saldo-card">
+          <div class="saldo-label">SALDO KAS</div>
+          <div class="saldo-value" id="saldo">Rp 0</div>
+          <div class="saldo-note">
+            <span class="saldo-arrow" id="panah">↗</span>
+            <span id="ket-saldo">Memuat data kas...</span>
           </div>
         </div>
 
-        <div class="summary-card">
-          <div class="summary-icon income-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-          <div class="summary-info"><span>Pemasukan Bulan Ini</span><strong id="masuk">-</strong></div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-icon expense-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 10v7h-7"/></svg></div>
-          <div class="summary-info"><span>Pengeluaran Bulan Ini</span><strong id="keluar" class="k">-</strong></div>
-        </div>
-      </div>
+        <div class="kpi-stack">
+          <div class="kpi-card kpi-in">
+            <div class="kpi-icon">↗</div>
+            <div class="kpi-text">
+              <span>Pemasukan Bulan Ini</span>
+              <strong id="masuk">Rp 0</strong>
+            </div>
+          </div>
 
-      <div class="ls">
-        <div class="transaction-card list-masuk">
-          <div class="card-heading"><h3>Pemasukan Terbaru</h3></div>
+          <div class="kpi-card kpi-out">
+            <div class="kpi-icon">↘</div>
+            <div class="kpi-text">
+              <span>Pengeluaran Bulan Ini</span>
+              <strong id="keluar">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BARIS BAWAH: MUTASI -->
+      <section class="ledger-card">
+        <div class="ledger-col">
+          <div class="ledger-title">
+            <span class="dot dot-in"></span>
+            <h2>Pemasukan Terbaru</h2>
+          </div>
           <div class="transaction-list" id="trx-masuk"></div>
         </div>
-        <div class="transaction-card list-keluar">
-          <div class="card-heading"><h3>Pengeluaran Terbaru</h3></div>
+
+        <div class="ledger-divider"></div>
+
+        <div class="ledger-col">
+          <div class="ledger-title">
+            <span class="dot dot-out"></span>
+            <h2>Pengeluaran Terbaru</h2>
+          </div>
           <div class="transaction-list" id="trx-keluar"></div>
         </div>
-      </div>
+      </section>
 
-    </section>
+      <!-- FOOTER -->
+      <footer class="footer">
+        <span id="nama2">DKM Mesjid Nurul Huda</span>
+        <span>•</span>
+        <span>Bersama Menjaga Keberkahan Masjid</span>
+        <span>•</span>
+        <span id="upd">Memuat...</span>
+      </footer>
+    </main>
+  </div>
 
-    <div class="pengumuman" id="peng" hidden>
-      <span class="p-label">Pengumuman</span>
-      <p id="peng-teks"></p>
-      <span id="peng-no"></span>
-    </div>
-
-    <footer class="footer">
-      <span id="nama2"></span>
-      <span class="footer-dot">•</span>
-      <span>Bersama Menjaga Keberkahan Masjid</span>
-      <span class="footer-dot">•</span>
-      <span id="upd"></span>
-    </footer>
-
-  </main>
+  <!-- Sesuaikan nama file JS Anda jika berbeda (mis. app.js) -->
   <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (typeof CONFIG !== 'undefined' && CONFIG.ALAMAT) {
+      const elAlamat = document.getElementById('alamat');
+      if (elAlamat) elAlamat.textContent = CONFIG.ALAMAT;
+    }
+  </script>
 </body>
 </html>
